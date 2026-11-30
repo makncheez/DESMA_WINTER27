@@ -2,7 +2,7 @@
 
 Course site for UCLA Design Media Arts, Winter 2027. The syllabus and weekly posts live here.
 
-- [Syllabus](syllabus/)
+- [Syllabus](index.html)
 - [Weekly posts](weekly/README.md)
 
 ## Layout
