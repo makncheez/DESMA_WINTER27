@@ -15,6 +15,11 @@
       <div class="col-1-3">
         <p>UI/UX + Web Design</p>
         <p>DESMA 141</p>
+        <nav class="site-nav" aria-label="Main">
+          <a href="index.html" aria-current="page">Syllabus</a>
+          <a href="weekly/">Weekly</a>
+          <a href="students/">Students</a>
+        </nav>
       </div>
       <div class="col-4-6">
         <p>Instructor: Masato Nakada</p>
@@ -32,7 +37,27 @@
   </header>
 
   <main class="page">
-    <!-- Syllabus content goes here -->
+    <!--
+      Syllabus = a Google Doc, published to the web.
+      In the Doc: File > Share > Publish to web > Embed > Publish.
+      Copy the src="..." URL from the embed code (it ends in /pub?embedded=true)
+      and paste it into data-src below.
+    -->
+    <div class="doc-embed" data-src="">
+      <p class="doc-embed__empty">Syllabus coming soon.</p>
+    </div>
+    <script>
+      document.querySelectorAll('.doc-embed').forEach(function (box) {
+        var src = box.getAttribute('data-src');
+        if (!src) return;
+        var frame = document.createElement('iframe');
+        frame.src = src;
+        frame.title = 'Course syllabus';
+        frame.loading = 'lazy';
+        box.innerHTML = '';
+        box.appendChild(frame);
+      });
+    </script>
   </main>
 </body>
 </html>
