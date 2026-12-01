@@ -37,9 +37,21 @@
   </header>
 
   <main class="page">
-    <div class="grid">
-      <p class="col-1-12">Student work coming soon.</p>
+    <div class="doc-embed" data-src="https://docs.google.com/document/d/1GwDuUkBxhn7Tzhlj3lfTyJlREprS616Z7_-XnQQScFI/preview">
+      <p class="doc-embed__empty">Roster coming soon.</p>
     </div>
+    <script>
+      document.querySelectorAll('.doc-embed').forEach(function (box) {
+        var src = box.getAttribute('data-src');
+        if (!src) return;
+        var frame = document.createElement('iframe');
+        frame.src = src;
+        frame.title = 'Student roster';
+        frame.loading = 'lazy';
+        box.innerHTML = '';
+        box.appendChild(frame);
+      });
+    </script>
   </main>
 </body>
 </html>
